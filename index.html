@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YMT Holding — Vertically integrated apparel manufacturing across Southeast Asia</title>
+<meta name="description" content="YMT Holding is a family-owned, vertically integrated textile and apparel group. We knit, dye, finish and sew performance and lifestyle apparel for leading global brands — from our own mills and factories in Thailand, Vietnam and Indonesia.">
+
+<!-- ============================================================================
+     YMT HOLDING — WEBSITE TEMPLATE  (single-file, drop-in prototype)
+     Two audiences:  (1) BRANDS — discover, get inspired, contact for business
+                     (2) PUBLIC — learn about the group + general enquiries
+     ----------------------------------------------------------------------------
+     ASSETS TO REPLACE (search for  data-placeholder  or  REPLACE: ):
+       • Logo wordmark in header/footer  → drop in YMT_Holding_Landscape_*.svg/png
+       • [photo] gradient blocks         → real facility / product / team photography
+       • Brand client names              → see the COMMENTED block in #partners
+                                            (clear NDA permission before un-commenting)
+       • Certifications in #responsibility→ list ONLY certs the group actually holds
+       • Contact form action             → wire to Formspree / your own endpoint
+     THEME: edit the CSS :root variables below (colours, fonts, radius).
+     ============================================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* ---- Brand palette (edit here) ---- */
+    --green:#0e5c3f;        /* deep emerald — primary brand */
+    --green-2:#1faa6b;      /* brighter accent green */
+    --green-deep:#0a3f2c;   /* darkest, for footers / overlays */
+    --ink:#16201b;          /* near-black text */
+    --muted:#5c6b62;        /* secondary text */
+    --faint:#8a978e;        /* tertiary text */
+    --paper:#f7f5ef;        /* warm natural background (textile feel) */
+    --paper-2:#efece2;      /* slightly deeper panel */
+    --card:#ffffff;
+    --line:#e3ddd0;         /* hairlines */
+    --gold:#c9a14a;         /* warm secondary accent for marquee bits */
+    /* ---- System ---- */
+    --maxw:1200px;
+    --r:16px;               /* card radius */
+    --r-sm:10px;
+    --serif:"Fraunces", Georgia, "Times New Roman", serif;
+    --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --shadow:0 1px 2px rgba(20,32,27,.04), 0 12px 40px -16px rgba(20,32,27,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .serif{font-family:var(--serif)}
+  .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--green-2)}
+  .lead{font-size:19px;color:var(--muted);line-height:1.65}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;
+    font-size:15px;padding:13px 22px;border-radius:100px;border:1.5px solid transparent;
+    cursor:pointer;transition:transform .14s ease, background .14s, color .14s, border-color .14s;
+    white-space:nowrap}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-deep)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
+  .btn-light{background:#fff;color:var(--green-deep)}
+  .btn-light:hover{background:var(--paper)}
+  .btn .arr{transition:transform .18s}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:60;background:rgba(247,245,239,.82);
+    backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid transparent;
+    transition:border-color .2s, background .2s}
+  header.scrolled{border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;gap:28px;height:72px;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-weight:600;
+    font-size:21px;letter-spacing:-.01em;color:var(--ink)}
+  .logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--green),var(--green-2));
+    display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;font-family:var(--sans);
+    letter-spacing:-.02em}
+  .logo small{display:block;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--faint);margin-top:-2px}
+  .nav-links{display:flex;align-items:center;gap:26px;margin-left:auto}
+  .nav-links a{font-size:14.5px;font-weight:500;color:var(--muted);transition:color .14s}
+  .nav-links a:hover{color:var(--green)}
+  .nav-cta{display:flex;align-items:center;gap:12px;margin-left:8px}
+  .hamburger{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;
+    border-radius:10px;border:1px solid var(--line)}
+  .hamburger span{display:block;width:18px;height:2px;background:var(--ink);margin:3px auto;border-radius:2px;
+    transition:.2s}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:72px 0 0}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5.4vw,68px);line-height:1.04;
+    letter-spacing:-.02em;margin:18px 0 0}
+  .hero h1 em{font-style:italic;color:var(--green)}
+  .hero p.lead{margin:24px 0 32px;max-width:33em}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{margin-top:22px;font-size:13.5px;color:var(--faint);display:flex;align-items:center;gap:9px}
+  .hero-note b{color:var(--muted);font-weight:600}
+  /* Hero visual (replace with photography) */
+  .hero-visual{position:relative;height:520px;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+  .hero-visual .ph{position:absolute;inset:0}
+  .weave{background:
+      linear-gradient(135deg,var(--green-deep),var(--green) 55%,var(--green-2));}
+  .weave:after{content:"";position:absolute;inset:0;opacity:.16;
+    background-image:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 11px),
+                     repeating-linear-gradient(0deg,#fff 0 2px,transparent 2px 11px);
+    mix-blend-mode:overlay}
+  .hero-visual .vtag{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.92);
+    border-radius:12px;padding:13px 16px;backdrop-filter:blur(4px);max-width:230px}
+  .hero-visual .vtag .t{font-weight:700;font-size:13.5px}
+  .hero-visual .vtag .d{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .hero-visual .float{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.94);
+    border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .ph-label{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.55);
+    font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
+
+  /* ---------- Stat strip ---------- */
+  .stats{margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:30px 26px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .n{font-family:var(--serif);font-size:40px;font-weight:500;letter-spacing:-.02em;color:var(--green)}
+  .stat .l{font-size:13.5px;color:var(--muted);margin-top:4px;font-weight:500}
+
+  /* ---------- Section scaffolding ---------- */
+  section{padding:96px 0}
+  .sec-head{max-width:680px;margin-bottom:48px}
+  .sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.6vw,46px);
+    line-height:1.08;letter-spacing:-.02em;margin:14px 0 0}
+  .sec-head p{margin-top:16px;font-size:18px;color:var(--muted)}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+
+  /* ---------- Vertical integration flow ---------- */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;
+    position:relative;box-shadow:var(--shadow)}
+  .step .k{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green-2)}
+  .step h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:8px 0 6px}
+  .step p{font-size:14px;color:var(--muted)}
+  .step .chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:11.5px;font-weight:600;color:var(--green-deep);background:var(--paper-2);
+    border:1px solid var(--line);border-radius:100px;padding:4px 10px}
+  .step .num{position:absolute;top:18px;right:20px;font-family:var(--serif);font-size:34px;color:var(--paper-2);
+    font-weight:600;line-height:1}
+  .flow-arrow{display:none}
+
+  /* ---------- Capabilities grid ---------- */
+  .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;
+    transition:transform .16s, box-shadow .16s, border-color .16s}
+  .cap:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d4ccbb}
+  .cap .ic{width:46px;height:46px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;
+    font-size:22px;margin-bottom:16px}
+  .cap h3{font-size:18px;font-weight:600;margin-bottom:7px}
+  .cap p{font-size:14.5px;color:var(--muted)}
+
+  /* ---------- Why partner (split) ---------- */
+  .why{background:var(--green-deep);color:#eaf3ee;border-radius:28px;overflow:hidden}
+  .why-inner{display:grid;grid-template-columns:.9fr 1.1fr;gap:0}
+  .why-l{padding:56px 48px}
+  .why-l .eyebrow{color:var(--gold)}
+  .why-l h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.3vw,42px);line-height:1.1;
+    margin:14px 0 18px;letter-spacing:-.02em}
+  .why-l p{color:#b9cdc2;font-size:16.5px}
+  .why-l .btn{margin-top:26px}
+  .why-r{padding:40px 48px;background:rgba(255,255,255,.04);border-left:1px solid rgba(255,255,255,.09)}
+  .reason{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+  .reason:last-child{border-bottom:0}
+  .reason .rn{font-family:var(--serif);font-size:18px;color:var(--gold);flex:0 0 auto;width:30px}
+  .reason h4{font-size:16px;font-weight:600;margin-bottom:3px}
+  .reason p{font-size:14px;color:#a9c0b5;margin:0}
+
+  /* ---------- Footprint ---------- */
+  .foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .country{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+    box-shadow:var(--shadow)}
+  .country .ph{height:150px;position:relative}
+  .country .body{padding:22px}
+  .country .flag{font-size:24px}
+  .country h3{font-family:var(--serif);font-weight:500;font-size:23px;margin:6px 0 3px}
+  .country .role{font-size:13px;color:var(--green-2);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+  .fac-list{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+  .fac-item{display:flex;gap:11px;align-items:flex-start}
+  .fac-item .d{width:8px;height:8px;border-radius:50%;background:var(--green-2);margin-top:7px;flex:0 0 auto}
+  .fac-item .fn{font-weight:600;font-size:14.5px}
+  .fac-item .fd{font-size:13px;color:var(--muted)}
+
+  /* ---------- Partners / brands ---------- */
+  .partners-band{text-align:center}
+  .logo-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+  .brandcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:22px 18px;
+    text-align:left}
+  .brandcard .cat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .brandcard .desc{font-size:14.5px;font-weight:600;margin-top:6px}
+  .brandcard .mk{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+  /* FPS spotlight */
+  .fps{margin-top:24px;background:var(--ink);color:#f1efe8;border-radius:24px;overflow:hidden;
+    display:grid;grid-template-columns:1fr 1fr}
+  .fps-l{padding:48px}
+  .fps-l .eyebrow{color:var(--gold)}
+  .fps-l h3{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1;margin:12px 0 14px}
+  .fps-l p{color:#bdbdb4;font-size:15.5px}
+  .clubs{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .club{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:8px 15px 8px 9px;font-size:13.5px;
+    font-weight:600}
+  .club .badge{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#e3c878);
+    display:grid;place-items:center;font-size:10px;color:#3a2e0e;font-weight:800}
+  .fps-r{position:relative;min-height:340px}
+  .pitch{position:absolute;inset:0;background:
+      linear-gradient(180deg,#1c6b41,#15512f);}
+  .pitch:after{content:"";position:absolute;inset:0;opacity:.22;
+    background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 38px)}
+
+  /* ---------- Contact (dual path) ---------- */
+  .contact{background:var(--paper-2)}
+  .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+  .contact-l h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1.08;
+    letter-spacing:-.02em}
+  .contact-l p{margin-top:16px;color:var(--muted);font-size:17px}
+  .contact-info{margin-top:30px;display:flex;flex-direction:column;gap:16px}
+  .ci{display:flex;gap:13px;align-items:flex-start}
+  .ci .ic{width:40px;height:40px;border-radius:11px;background:var(--card);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+  .ci .t{font-weight:600;font-size:14.5px}
+  .ci .d{font-size:13.5px;color:var(--muted)}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;
+    box-shadow:var(--shadow)}
+  .path-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--paper-2);padding:6px;
+    border-radius:12px;margin-bottom:24px}
+  .path-toggle button{background:transparent;border:0;padding:12px;border-radius:8px;cursor:pointer;
+    font-family:var(--sans);font-weight:600;font-size:14px;color:var(--muted);transition:.15s;line-height:1.3}
+  .path-toggle button small{display:block;font-weight:500;font-size:11.5px;color:var(--faint);margin-top:2px}
+  .path-toggle button.on{background:var(--card);color:var(--green);box-shadow:var(--shadow)}
+  .path-toggle button.on small{color:var(--green-2)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;font-family:var(--sans);font-size:14.5px;
+    padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);
+    transition:border-color .15s, box-shadow .15s}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--green-2);
+    box-shadow:0 0 0 3px rgba(31,170,107,.13)}
+  .field textarea{resize:vertical;min-height:96px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .brand-only{display:block}
+  .form-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:6px;flex-wrap:wrap}
+  .form-foot small{font-size:12px;color:var(--faint);max-width:24em}
+  .form-msg{display:none;background:var(--green-bg,rgba(31,170,107,.12));border:1px solid var(--green-2);
+    color:var(--green-deep);border-radius:10px;padding:14px;font-size:14px;font-weight:500;margin-top:14px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--green-deep);color:#cfe0d6}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding:64px 0 44px}
+  .foot-brand .logo{color:#fff}
+  .foot-brand .logo small{color:#9bbaab}
+  .foot-brand p{margin-top:16px;font-size:14px;color:#9bbaab;max-width:30em}
+  .fcol h5{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7fa493;margin-bottom:14px}
+  .fcol a, .fcol .li{display:block;font-size:14px;color:#cfe0d6;padding:5px 0;transition:color .14s}
+  .fcol a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;justify-content:space-between;
+    align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:#88a99a}
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    .hero-visual{height:360px}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat{border-bottom:1px solid var(--line)}
+    .flow{grid-template-columns:1fr 1fr}
+    .cap-grid{grid-template-columns:1fr 1fr}
+    .why-inner{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .fps{grid-template-columns:1fr}
+    .fps-r{min-height:200px}
+    .contact-grid{grid-template-columns:1fr;gap:32px}
+    .logo-wall{grid-template-columns:1fr 1fr}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;
+      background:var(--paper);border-bottom:1px solid var(--line);padding:18px 24px;gap:6px;align-items:flex-start}
+    .nav-links.open a{padding:9px 0;font-size:16px}
+    .nav-cta .btn-ghost{display:none}
+    .hamburger{display:block;margin-left:auto}
+    .cap-grid,.flow,.logo-wall{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    section{padding:64px 0}
+    .why-l,.why-r,.fps-l{padding:34px 26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header id="top">
+  <nav class="nav">
+    <!-- REPLACE: swap .mark + wordmark for the YMT Holding landscape logo (SVG/PNG) -->
+    <a href="#top" class="logo">
+      <span class="mark">YMT</span>
+      <span>YMT&nbsp;Holding<small>Textile &amp; Apparel Group</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#group">The Group</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#why">Why YMT</a>
+      <a href="#footprint">Footprint</a>
+      <a href="#partners">Partners</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost" data-path="general">Enquire</a>
+      <a href="#contact" class="btn btn-primary" data-path="brand">Partner with us</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Knit&nbsp;·&nbsp;Dye&nbsp;·&nbsp;Finish&nbsp;·&nbsp;Sew</span>
+        <h1>One vertically integrated apparel partner, <em>from yarn to finished garment.</em></h1>
+        <p class="lead">YMT Holding is a family-owned textile and apparel group that knits, dyes,
+          finishes and sews performance and lifestyle apparel for leading global brands — from our
+          own mills and factories across Thailand, Vietnam and Indonesia.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary" data-path="brand">Partner with us <span class="arr">→</span></a>
+          <a href="#group" class="btn btn-ghost">Explore the group</a>
+        </div>
+        <div class="hero-note">
+          <b>Trusted by</b> sports &amp; lifestyle brands across Europe, Japan and the Americas
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <!-- REPLACE: hero photograph (factory floor / knitting / finished kit). Keeps gradient as fallback. -->
+        <div class="ph weave"></div>
+        <span class="ph-label" data-placeholder>[ hero photo ]</span>
+        <div class="float">● &nbsp;Vertically integrated</div>
+        <div class="vtag">
+          <div class="t">Materials to garment, in-house</div>
+          <div class="d">Upstream knit/dye/finish feeding our own cut-and-sew factories.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat strip -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat reveal"><div class="n">3</div><div class="l">Countries — Thailand, Vietnam &amp; Indonesia</div></div>
+        <div class="stat reveal"><div class="n">4</div><div class="l">Owned facilities, plus a trusted vendor network</div></div>
+        <div class="stat reveal"><div class="n">Yarn→Garment</div><div class="l">Full vertical: knit, dye, finish &amp; sew</div></div>
+        <div class="stat reveal"><div class="n">Performance</div><div class="l">Specialists in sport, football &amp; technical wear</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THE GROUP (vertical integration) ===================== -->
+<section id="group">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Group</span>
+      <h2>Integrated across the whole chain — so quality and timing stay in our hands.</h2>
+      <p>Most brands stitch together a chain of separate suppliers. We own the chain. Material is
+        knitted, dyed and finished upstream, then sewn in our own downstream factories — with our own
+        football licensing arm and a local on-demand service alongside.</p>
+    </div>
+
+    <div class="flow">
+      <div class="step reveal">
+        <span class="num">01</span>
+        <div class="k">Upstream · Materials</div>
+        <h3>Textile One Indonesia</h3>
+        <p>Our material engine — circular &amp; technical knitting, dyeing and finishing — feeding the
+          group's downstream factories as a vertical fabric source.</p>
+        <div class="chips"><span class="chip">Knitting</span><span class="chip">Dyeing</span><span class="chip">Finishing</span></div>
+      </div>
+      <div class="step reveal">
+        <span class="num">02</span>
+        <div class="k">Downstream · Manufacturing</div>
+        <h3>Gennex · YPT · YMTi</h3>
+        <p>Cut-and-sew factories in Vietnam and Thailand, with flexible capacity and routing tuned to
+          each market — including duty-efficient EU production from Vietnam.</p>
+        <div class="chips"><span class="chip">Cut &amp; sew</span><span class="chip">Sampling</span><span class="chip">Flex capacity</span></div>
+      </div>
+      <div class="step reveal">
+        <span class="num">03</span>
+        <div class="k">Licensing · Football</div>
+        <h3>Future Performance Sports</h3>
+        <p>Our own licensing business holding manufacturing rights for football clubs — kits and
+          merchandise designed and produced inside the group.</p>
+        <div class="chips"><span class="chip">Kit design</span><span class="chip">Licensing</span><span class="chip">Merch</span></div>
+      </div>
+      <div class="step reveal">
+        <span class="num">04</span>
+        <div class="k">Local · On-demand</div>
+        <h3>Noble Distribution Services</h3>
+        <p>On-demand event-wear and corporate-wear for the Thai market — fast, local fulfilment for
+          teams, events and organisations.</p>
+        <div class="chips"><span class="chip">Event-wear</span><span class="chip">Corporate</span><span class="chip">On-demand</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAPABILITIES ===================== -->
+<section id="capabilities" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Capabilities</span>
+      <h2>What we make, and how we make it well.</h2>
+      <p>From technical performance fabrics to finished football kits — a single partner for development,
+        production and delivery.</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap reveal"><div class="ic">🧶</div><h3>Knit, dye &amp; finish</h3>
+        <p>In-house material development — technical and circular knits, dyeing and finishing engineered
+          to spec, with lab-to-bulk consistency.</p></div>
+      <div class="cap reveal"><div class="ic">✂️</div><h3>Cut &amp; sew at scale</h3>
+        <p>Performance tees, joggers, jackets, base layers and football jerseys, produced across multiple
+          factories with demand-flex capacity.</p></div>
+      <div class="cap reveal"><div class="ic">⚽</div><h3>Football &amp; team sport</h3>
+        <p>Deep specialism in football kits and team wear — from club licensing through to finished,
+          retail-ready merchandise.</p></div>
+      <div class="cap reveal"><div class="ic">🧪</div><h3>Development &amp; sampling</h3>
+        <p>Counter development, material innovation and fast sampling — so collections move from concept
+          to confirmed bulk with fewer hand-offs.</p></div>
+      <div class="cap reveal"><div class="ic">🚢</div><h3>Duty-smart sourcing</h3>
+        <p>Vietnam-based production with local material sourcing to qualify for preferential EU duty
+          treatment — landed cost optimised at the routing level.</p></div>
+      <div class="cap reveal"><div class="ic">⚡</div><h3>Local &amp; on-demand</h3>
+        <p>A dedicated service for event-wear and corporate-wear in Thailand — quick-turn runs for teams,
+          events and organisations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY PARTNER ===================== -->
+<section id="why">
+  <div class="wrap">
+    <div class="why reveal">
+      <div class="why-inner">
+        <div class="why-l">
+          <span class="eyebrow">Why brands choose YMT</span>
+          <h2>A partner built for performance, not just price.</h2>
+          <p>Because we own the chain from material to garment, brands get a single accountable partner —
+            shorter lead times, tighter quality control, smarter landed cost, and the diversification of a
+            multi-country footprint.</p>
+          <a href="#contact" class="btn btn-light" data-path="brand">Start a conversation <span class="arr">→</span></a>
+        </div>
+        <div class="why-r">
+          <div class="reason"><div class="rn">01</div><div><h4>True vertical integration</h4>
+            <p>Material and garment under one group — fewer suppliers to manage, fewer points of failure.</p></div></div>
+          <div class="reason"><div class="rn">02</div><div><h4>Multi-country footprint</h4>
+            <p>Thailand, Vietnam and Indonesia — production routed to the right market, with built-in
+              diversification.</p></div></div>
+          <div class="reason"><div class="rn">03</div><div><h4>Duty &amp; landed-cost advantage</h4>
+            <p>Vietnam sourcing structured for preferential EU duty treatment — value captured at the
+              routing level.</p></div></div>
+          <div class="reason"><div class="rn">04</div><div><h4>Performance &amp; football pedigree</h4>
+            <p>A specialist track record in technical sportswear and club football, end to end.</p></div></div>
+          <div class="reason"><div class="rn">05</div><div><h4>Flexible, scalable capacity</h4>
+            <p>Demand-flex workforce and a growing factory base that scales with your seasons.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTPRINT ===================== -->
+<section id="footprint" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Footprint</span>
+      <h2>Three countries. One coordinated group.</h2>
+      <p>Headquartered in Bangkok, with materials manufacturing in Indonesia and cut-and-sew operations
+        across Vietnam and Thailand.</p>
+    </div>
+    <div class="foot-grid">
+      <!-- Indonesia -->
+      <div class="country reveal">
+        <div class="ph weave" style="background:linear-gradient(135deg,#0a3f2c,#1faa6b)"></div>
+        <div class="body">
+          <div class="flag">🇮🇩</div>
+          <h3>Indonesia</h3>
+          <div class="role">Upstream · Materials</div>
+          <div class="fac-list">
+            <div class="fac-item"><span class="d"></span><div>
+              <div class="fn">Textile One Indonesia (TOI)</div>
+              <div class="fd">Karawang, West Java — knitting, dyeing &amp; finishing. The group's vertical
+                fabric source.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Vietnam -->
+      <div class="country reveal">
+        <div class="ph weave" style="background:linear-gradient(135deg,#13512f,#2bbf7a)"></div>
+        <div class="body">
+          <div class="flag">🇻🇳</div>
+          <h3>Vietnam</h3>
+          <div class="role">Downstream · Manufacturing</div>
+          <div class="fac-list">
+            <div class="fac-item"><span class="d"></span><div>
+              <div class="fn">Gennex Apparel</div>
+              <div class="fd">Bến Tre — cut &amp; sew with demand-flex capacity and locally sourced
+                materials for duty-efficient EU production.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Thailand -->
+      <div class="country reveal">
+        <div class="ph weave" style="background:linear-gradient(135deg,#0e5c3f,#37c98a)"></div>
+        <div class="body">
+          <div class="flag">🇹🇭</div>
+          <h3>Thailand</h3>
+          <div class="role">Downstream · HQ · Local</div>
+          <div class="fac-list">
+            <div class="fac-item"><span class="d"></span><div>
+              <div class="fn">YPT — Yehpattana Tayeh</div>
+              <div class="fd">Samut Sakhon — cut &amp; sew, vertically supplied from TOI.</div></div></div>
+            <div class="fac-item"><span class="d"></span><div>
+              <div class="fn">YMTi — Ratchaburi</div>
+              <div class="fd">Our growth facility, scaling capacity through 2027.</div></div></div>
+            <div class="fac-item"><span class="d"></span><div>
+              <div class="fn">Noble Distribution Services</div>
+              <div class="fd">On-demand event &amp; corporate-wear for the Thai market.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARTNERS / BRANDS ===================== -->
+<section id="partners">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Partners</span>
+      <h2>The names behind the names.</h2>
+      <p>We produce for established sports and lifestyle brands across Europe, Japan and the Americas —
+        and, through Future Performance Sports, for football clubs across Europe and Asia.</p>
+    </div>
+
+    <!-- =====================================================================
+         BRAND CLIENTS — NDA-SAFE BY DEFAULT.
+         The visible cards below use CATEGORY descriptors, not client names,
+         because manufacturer–brand relationships are usually confidential.
+         To show real names/logos, clear permission with each brand first,
+         then replace the descriptors below (real list kept in the comment
+         block underneath for your convenience).
+         ===================================================================== -->
+    <div class="logo-wall reveal">
+      <div class="brandcard"><div class="cat">Germany</div><div class="desc">Leading teamsport brand</div><div class="mk">Tees · joggers · jackets · jerseys</div></div>
+      <div class="brandcard"><div class="cat">Japan</div><div class="desc">Global performance brand</div><div class="mk">Technical sportswear</div></div>
+      <div class="brandcard"><div class="cat">UK / USA</div><div class="desc">Football specialist brand</div><div class="mk">On-pitch &amp; replica</div></div>
+      <div class="brandcard"><div class="cat">Switzerland / Norway</div><div class="desc">Performance base-layer brand</div><div class="mk">Technical layering</div></div>
+      <div class="brandcard"><div class="cat">USA</div><div class="desc">Performance running brand</div><div class="mk">Finisher &amp; event-wear</div></div>
+      <div class="brandcard"><div class="cat">USA</div><div class="desc">Merino apparel brand</div><div class="mk">Natural-fibre performance</div></div>
+      <div class="brandcard"><div class="cat">Denmark</div><div class="desc">Heritage football brand</div><div class="mk">Growing partnership</div></div>
+      <div class="brandcard"><div class="cat">Global</div><div class="desc">+ a network of agent-led brands</div><div class="mk">Multi-brand programmes</div></div>
+    </div>
+
+    <!-- FPS football spotlight -->
+    <div class="fps reveal">
+      <div class="fps-l">
+        <span class="eyebrow">Future Performance Sports</span>
+        <h3>We don't just make football kit — we license it.</h3>
+        <p>FPS holds manufacturing rights for football clubs across Europe and Asia, designing and
+          producing kits and merchandise inside the group. A marquee showcase of what end-to-end
+          ownership makes possible.</p>
+        <!-- NOTE: confirm which club relationships are publicly disclosable before launch. -->
+        <div class="clubs">
+          <span class="club"><span class="badge">LZ</span> Lazio</span>
+          <span class="club"><span class="badge">AM</span> AS Monaco</span>
+          <span class="club"><span class="badge">FA</span> FC Augsburg</span>
+          <span class="club"><span class="badge">SR</span> SK Rapid</span>
+          <span class="club"><span class="badge">PF</span> Port FC</span>
+          <span class="club"><span class="badge">+</span> and more</span>
+        </div>
+      </div>
+      <div class="fps-r">
+        <!-- REPLACE: action / kit photography -->
+        <div class="pitch"></div>
+        <span class="ph-label" data-placeholder>[ kit / match photo ]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESPONSIBILITY ===================== -->
+<section id="responsibility" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Responsibility</span>
+      <h2>Built to last — for our people and our partners.</h2>
+      <p>As a family-owned group, the long view shapes how we operate: stable employment, careful
+        material choices and partners we grow with over years, not seasons.</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap reveal"><div class="ic">👥</div><h3>People first</h3>
+        <p>Skilled, long-tenure teams across our facilities — with training pipelines as new factories
+          ramp up.</p></div>
+      <div class="cap reveal"><div class="ic">♻️</div><h3>Considered materials</h3>
+        <p>In-house material development lets us engineer for performance and for more responsible inputs.</p></div>
+      <div class="cap reveal"><div class="ic">🏅</div><h3>Certifications</h3>
+        <p data-placeholder>REPLACE: list only certifications the group actually holds (e.g. OEKO-TEX®,
+          GRS, ISO, BSCI) — leave out anything not yet certified.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT (dual path) ===================== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-l reveal">
+        <h2>Let's make something together.</h2>
+        <p>Whether you're a brand exploring a new production partner, or you simply want to know more about
+          the group — we'd love to hear from you.</p>
+        <div class="contact-info">
+          <div class="ci"><div class="ic">🏢</div><div>
+            <div class="t">Headquarters</div><div class="d">Bangkok, Thailand</div></div></div>
+          <div class="ci"><div class="ic">✉️</div><div>
+            <div class="t">Business &amp; partnerships</div>
+            <div class="d" data-placeholder>partnerships@ymtholding.com · REPLACE</div></div></div>
+          <div class="ci"><div class="ic">💬</div><div>
+            <div class="t">General enquiries</div>
+            <div class="d" data-placeholder>hello@ymtholding.com · REPLACE</div></div></div>
+          <div class="ci"><div class="ic">🌐</div><div>
+            <div class="t">Web</div><div class="d">YMTHolding.com</div></div></div>
+        </div>
+      </div>
+
+      <!-- FORM: wire `action` to Formspree/your endpoint; the JS shows a confirmation for the demo. -->
+      <form class="form-card reveal" id="enqForm" action="#" method="post" novalidate>
+        <div class="path-toggle" id="pathToggle">
+          <button type="button" data-mode="brand" class="on">I'm a brand / business
+            <small>Explore a production partnership</small></button>
+          <button type="button" data-mode="general">General enquiry
+            <small>Press, careers, anything else</small></button>
+        </div>
+
+        <input type="hidden" name="enquiry_type" id="enquiryType" value="Brand / business">
+
+        <div class="field-row">
+          <div class="field"><label>Name</label><input name="name" required placeholder="Your name"></div>
+          <div class="field"><label>Email</label><input type="email" name="email" required placeholder="you@company.com"></div>
+        </div>
+
+        <!-- Brand-only fields -->
+        <div class="brand-only">
+          <div class="field-row">
+            <div class="field"><label>Company / brand</label><input name="company" placeholder="Brand name"></div>
+            <div class="field"><label>Target market</label>
+              <select name="market">
+                <option value="">Select…</option>
+                <option>Europe (EU)</option><option>UK</option><option>Japan / Asia</option>
+                <option>Americas</option><option>Thailand (local)</option><option>Other</option>
+              </select></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Product interest</label>
+              <select name="product">
+                <option value="">Select…</option>
+                <option>Football / teamwear</option><option>Performance sportswear</option>
+                <option>Lifestyle / casual</option><option>Event &amp; corporate-wear</option>
+                <option>Fabric / materials</option><option>Other</option>
+              </select></div>
+            <div class="field"><label>Est. annual volume</label>
+              <select name="volume">
+                <option value="">Select…</option>
+                <option>Under 20k pcs</option><option>20k – 100k pcs</option>
+                <option>100k – 500k pcs</option><option>500k+ pcs</option><option>Not sure yet</option>
+              </select></div>
+          </div>
+        </div>
+
+        <div class="field"><label>How can we help?</label>
+          <textarea name="message" placeholder="Tell us a little about what you're looking for…"></textarea></div>
+
+        <div class="form-foot">
+          <button type="submit" class="btn btn-primary">Send enquiry <span class="arr">→</span></button>
+          <small>We'll route your message to the right team and reply within two business days.</small>
+        </div>
+        <div class="form-msg" id="formMsg">✓ Thanks — your enquiry has been captured. (Demo only: connect a form
+          backend to actually send it.)</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="logo"><span class="mark">YMT</span>
+          <span>YMT&nbsp;Holding<small>Textile &amp; Apparel Group</small></span></a>
+        <p>A family-owned, vertically integrated textile and apparel group operating across Thailand,
+          Vietnam and Indonesia.</p>
+      </div>
+      <div class="fcol">
+        <h5>Group</h5>
+        <a href="#group">Textile One Indonesia</a>
+        <a href="#group">Gennex Apparel</a>
+        <a href="#group">YPT &amp; YMTi</a>
+        <a href="#partners">Future Performance Sports</a>
+        <a href="#group">Noble Distribution Services</a>
+      </div>
+      <div class="fcol">
+        <h5>Explore</h5>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#why">Why YMT</a>
+        <a href="#footprint">Footprint</a>
+        <a href="#partners">Partners</a>
+      </div>
+      <div class="fcol">
+        <h5>Get in touch</h5>
+        <a href="#contact" data-path="brand">Partner with us</a>
+        <a href="#contact" data-path="general">General enquiry</a>
+        <span class="li">Bangkok, Thailand</span>
+        <span class="li">YMTHolding.com</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> YMT Holding. All rights reserved.</span>
+      <span>Thailand · Vietnam · Indonesia</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Sticky header shadow
+  const hdr = document.getElementById('top');
+  const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll); onScroll();
+
+  // Mobile menu
+  const burger = document.getElementById('hamburger');
+  const links = document.getElementById('navLinks');
+  burger.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Contact path toggle (Brand vs General)
+  const toggle = document.getElementById('pathToggle');
+  const brandOnly = document.querySelector('.brand-only');
+  const enquiryType = document.getElementById('enquiryType');
+  function setMode(mode){
+    toggle.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+    const isBrand = mode === 'brand';
+    brandOnly.style.display = isBrand ? 'block' : 'none';
+    enquiryType.value = isBrand ? 'Brand / business' : 'General enquiry';
+  }
+  toggle.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  // Any [data-path] link preselects the right form mode and scrolls to contact
+  document.querySelectorAll('[data-path]').forEach(el => {
+    el.addEventListener('click', () => setMode(el.dataset.path === 'general' ? 'general' : 'brand'));
+  });
+
+  // Demo submit (replace with real backend)
+  document.getElementById('enqForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('formMsg').style.display = 'block';
+    e.target.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+</body>
+</html>
